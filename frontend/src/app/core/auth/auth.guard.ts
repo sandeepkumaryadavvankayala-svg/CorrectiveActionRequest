@@ -1,0 +1,36 @@
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { catchError, map, of } from 'rxjs';
+import { AuthService } from './auth.service';
+
+export const authenticatedGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+
+  if (!auth.session()) {
+    return router.parseUrl('/login');
+  }
+
+  return auth
+    .ensureFreshSession()
+    .pipe(
+      map(() => true),
+      catchError(() => of(router.parseUrl('/login'))),
+    );
+};
+
+export const guestOnlyGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+
+  if (!auth.session()) {
+    return true;
+  }
+
+  return auth
+    .ensureFreshSession()
+    .pipe(
+      map(() => router.parseUrl('/dashboard')),
+      catchError(() => of(true)),
+    );
+};

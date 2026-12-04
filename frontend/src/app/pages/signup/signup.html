@@ -1,0 +1,163 @@
+<main class="auth-layout">
+  <aside class="brand-panel">
+    <a class="brand" routerLink="/signup" aria-label="CAR Management home">
+      <span class="brand-icon">CA</span>
+      <span>Corrective<span class="brand-light">Action</span></span>
+    </a>
+
+    <div class="brand-message">
+      <span class="eyebrow">A BETTER WAY FORWARD</span>
+      <h1>Make every improvement count.</h1>
+      <p>
+        Bring your team together around clear ownership, thoughtful investigation, and actions
+        that last.
+      </p>
+    </div>
+
+    <div class="quote-card">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <p>Strong processes turn lessons learned into lasting change.</p>
+      <div class="quote-footer">
+        <span class="quote-avatar">CA</span>
+        <span><strong>CAR Management</strong><small>Corrective action workspace</small></span>
+        <span class="quote-sparkle" aria-hidden="true">✦</span>
+      </div>
+    </div>
+
+    <span class="brand-footer">Better processes. Stronger outcomes.</span>
+  </aside>
+
+  <section class="form-panel">
+    <div class="form-wrap">
+      <div class="mobile-brand">
+        <span class="brand-icon">CA</span>
+        <span>Corrective<span class="brand-light">Action</span></span>
+      </div>
+
+      <div class="form-heading">
+        <span class="eyebrow">GET STARTED</span>
+        <h2>Create your account</h2>
+        <p>Set up your profile to join your corrective action workspace.</p>
+      </div>
+
+      @if (errorMessage()) {
+        <div class="error-message" role="alert">
+          <span aria-hidden="true">!</span>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label for="displayName">Full name</label>
+        <div class="input-wrap" [class.invalid]="form.controls.displayName.touched && form.controls.displayName.invalid">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          </span>
+          <input
+            id="displayName"
+            type="text"
+            formControlName="displayName"
+            autocomplete="name"
+            placeholder="Your name"
+            [attr.aria-invalid]="form.controls.displayName.touched && form.controls.displayName.invalid"
+          />
+        </div>
+        @if (form.controls.displayName.touched && form.controls.displayName.hasError('required')) {
+          <span class="field-error">Enter your name.</span>
+        } @else if (form.controls.displayName.touched && form.controls.displayName.hasError('maxlength')) {
+          <span class="field-error">Your name must be 100 characters or fewer.</span>
+        }
+
+        <label for="email">Work email</label>
+        <div class="input-wrap" [class.invalid]="form.controls.email.touched && form.controls.email.invalid">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+          </span>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="you@company.com"
+            [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+          />
+        </div>
+        @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+          <span class="field-error">Enter your email address.</span>
+        } @else if (form.controls.email.touched && form.controls.email.hasError('email')) {
+          <span class="field-error">Enter a valid email address.</span>
+        }
+
+        <label for="password">Password</label>
+        <div class="input-wrap" [class.invalid]="form.controls.password.touched && form.controls.password.invalid">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+          </span>
+          <input
+            id="password"
+            [type]="passwordVisible() ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="new-password"
+            placeholder="Create a strong password"
+            [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+          />
+          <button
+            class="password-toggle"
+            type="button"
+            [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+            (click)="togglePasswordVisibility()"
+          >
+            {{ passwordVisible() ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <span class="field-error">Use 12–128 characters with upper- and lowercase letters, a number, a symbol, and at least 4 different characters.</span>
+        }
+
+        <label for="confirmPassword">Confirm password</label>
+        <div class="input-wrap" [class.invalid]="form.controls.confirmPassword.touched && (form.controls.confirmPassword.invalid || form.hasError('passwordMismatch'))">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="m9 15 2 2 4-4"/></svg>
+          </span>
+          <input
+            id="confirmPassword"
+            [type]="confirmPasswordVisible() ? 'text' : 'password'"
+            formControlName="confirmPassword"
+            autocomplete="new-password"
+            placeholder="Re-enter your password"
+            [attr.aria-invalid]="form.controls.confirmPassword.touched && (form.controls.confirmPassword.invalid || form.hasError('passwordMismatch'))"
+          />
+          <button
+            class="password-toggle"
+            type="button"
+            [attr.aria-label]="confirmPasswordVisible() ? 'Hide confirmation password' : 'Show confirmation password'"
+            (click)="toggleConfirmPasswordVisibility()"
+          >
+            {{ confirmPasswordVisible() ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        @if (form.controls.confirmPassword.touched && form.controls.confirmPassword.hasError('required')) {
+          <span class="field-error">Confirm your password.</span>
+        } @else if (form.controls.confirmPassword.touched && form.hasError('passwordMismatch')) {
+          <span class="field-error">Passwords do not match.</span>
+        }
+
+        <button class="submit-button" type="submit" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <span class="spinner" aria-hidden="true"></span>
+            Creating account…
+          } @else {
+            Create account
+            <span aria-hidden="true">→</span>
+          }
+        </button>
+      </form>
+
+      <p class="form-switch">
+        Already have an account?
+        <a routerLink="/login">Sign in</a>
+      </p>
+      <p class="security-note"><span aria-hidden="true">●</span> Your information is protected with secure sign-in.</p>
+    </div>
+  </section>
+</main>

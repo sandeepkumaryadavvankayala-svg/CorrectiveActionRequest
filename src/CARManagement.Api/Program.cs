@@ -8,12 +8,21 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
 var jwtOptions = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()
     ?? new JwtOptions();
+var generatedDevelopmentSigningKey = false;
+if (string.IsNullOrWhiteSpace(jwtOptions.SigningKey) && builder.Environment.IsDevelopment())
+{
+    jwtOptions.SigningKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
+    builder.Configuration[$"{JwtOptions.SectionName}:SigningKey"] = jwtOptions.SigningKey;
+    generatedDevelopmentSigningKey = true;
+}
+
 jwtOptions.Validate();
 builder.Services.Configure<JwtOptions>(
     builder.Configuration.GetSection(JwtOptions.SectionName));
@@ -102,13 +111,22 @@ builder.Services.AddAuthorization(options =>
 
 builder.Services.AddCors(options =>
 {
+    var angularOrigins = builder.Configuration.GetSection("Cors:AngularOrigins").Get<string[]>()
+        ?? new[] { builder.Configuration["Cors:AngularOrigin"] ?? "http://localhost:4200" };
+
     options.AddPolicy("AngularClient", policy =>
-        policy.WithOrigins(builder.Configuration["Cors:AngularOrigin"] ?? "http://localhost:4200")
+        policy.WithOrigins(angularOrigins)
             .AllowAnyHeader()
             .AllowAnyMethod());
 });
 
 var app = builder.Build();
+
+if (generatedDevelopmentSigningKey)
+{
+    app.Logger.LogWarning(
+        "Jwt:SigningKey was not configured. A temporary development key was generated; issued tokens will be invalid after the API restarts. Configure a persistent key with .NET user-secrets.");
+}
 
 if (app.Environment.IsDevelopment())
 {

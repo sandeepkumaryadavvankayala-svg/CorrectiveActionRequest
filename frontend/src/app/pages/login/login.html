@@ -1,0 +1,129 @@
+<main class="auth-layout">
+  <aside class="brand-panel">
+    <a class="brand" routerLink="/login" aria-label="CAR Management home">
+      <span class="brand-icon">CA</span>
+      <span>Corrective<span class="brand-light">Action</span></span>
+    </a>
+
+    <div class="brand-message">
+      <span class="eyebrow">CAR MANAGEMENT</span>
+      <h1>Turn every issue into a better way forward.</h1>
+      <p>
+        A clear, accountable process for investigating issues, tracking actions, and preventing
+        them from happening again.
+      </p>
+    </div>
+
+    <div class="process-card" aria-label="Corrective action workflow">
+      <div class="process-heading">
+        <span class="process-icon" aria-hidden="true">✓</span>
+        <div>
+          <strong>Corrective action workflow</strong>
+          <span>Progress with confidence</span>
+        </div>
+        <span class="live-dot" aria-hidden="true"></span>
+      </div>
+      <div class="process-steps">
+        <div class="process-step complete"><span>01</span><span>Identify</span><b>✓</b></div>
+        <div class="process-step complete"><span>02</span><span>Investigate</span><b>✓</b></div>
+        <div class="process-step current"><span>03</span><span>Take action</span><b>•</b></div>
+        <div class="process-step"><span>04</span><span>Prevent recurrence</span><b></b></div>
+      </div>
+      <div class="process-footer"><span>Built for better outcomes</span><span>● ● ●</span></div>
+    </div>
+
+    <span class="brand-footer">Better processes. Stronger outcomes.</span>
+  </aside>
+
+  <section class="form-panel">
+    <div class="form-wrap">
+      <div class="mobile-brand">
+        <span class="brand-icon">CA</span>
+        <span>Corrective<span class="brand-light">Action</span></span>
+      </div>
+
+      <div class="form-heading">
+        <span class="eyebrow">WELCOME BACK</span>
+        <h2>Sign in to your account</h2>
+        <p>Enter your details to continue to CAR Management.</p>
+      </div>
+
+      @if (notice()) {
+        <div class="notice-message" role="status">{{ notice() }}</div>
+      }
+
+      @if (errorMessage()) {
+        <div class="error-message" role="alert">
+          <span aria-hidden="true">!</span>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label for="email">Work email</label>
+        <div class="input-wrap" [class.invalid]="form.controls.email.touched && form.controls.email.invalid">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+          </span>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="you@company.com"
+            [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+          />
+        </div>
+        @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+          <span class="field-error">Enter your email address.</span>
+        } @else if (form.controls.email.touched && form.controls.email.hasError('email')) {
+          <span class="field-error">Enter a valid email address.</span>
+        }
+
+        <div class="label-row">
+          <label for="password">Password</label>
+        </div>
+        <div class="input-wrap" [class.invalid]="form.controls.password.touched && form.controls.password.invalid">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+          </span>
+          <input
+            id="password"
+            [type]="passwordVisible() ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+          />
+          <button
+            class="password-toggle"
+            type="button"
+            [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+            (click)="togglePasswordVisibility()"
+          >
+            {{ passwordVisible() ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+          <span class="field-error">Enter your password.</span>
+        }
+
+        <button class="submit-button" type="submit" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <span class="spinner" aria-hidden="true"></span>
+            Signing in…
+          } @else {
+            Sign in
+            <span aria-hidden="true">→</span>
+          }
+        </button>
+      </form>
+
+      <p class="form-switch">
+        New to CAR Management?
+        <a routerLink="/signup">Create an account</a>
+      </p>
+      <p class="security-note"><span aria-hidden="true">●</span> Your account is protected with secure sign-in.</p>
+    </div>
+  </section>
+</main>

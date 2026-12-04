@@ -1,0 +1,103 @@
+<div class="workspace">
+  <header class="topbar">
+    <a class="brand" routerLink="/dashboard" aria-label="CAR Management home">
+      <span class="brand-icon">CA</span>
+      <span>Corrective<span class="brand-light">Action</span></span>
+    </a>
+
+    <div class="topbar-actions">
+      <span class="secure-label"><span aria-hidden="true">●</span> Secure workspace</span>
+      <button class="logout-button" type="button" (click)="logout()" [disabled]="isLoggingOut()">
+        @if (isLoggingOut()) {
+          Signing out…
+        } @else {
+          Sign out
+        }
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+    <div class="welcome-row">
+      <div>
+        <span class="eyebrow">OVERVIEW</span>
+        <h1>Welcome, {{ user()?.displayName }}</h1>
+        <p>Your corrective action workspace is ready.</p>
+      </div>
+      <div class="user-chip">
+        <span class="user-avatar">{{ user()?.displayName?.charAt(0)?.toUpperCase() }}</span>
+        <span><strong>{{ user()?.displayName }}</strong><small>{{ user()?.email }}</small></span>
+      </div>
+    </div>
+
+    <section class="summary-grid" aria-label="Account summary">
+      <article class="summary-card">
+        <span class="summary-icon blue" aria-hidden="true">✓</span>
+        <span class="summary-label">Account status</span>
+        <strong>Active</strong>
+        <small>You're signed in securely</small>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon green" aria-hidden="true">⌁</span>
+        <span class="summary-label">Your roles</span>
+        <strong>{{ user()?.roles?.join(', ') || 'User' }}</strong>
+        <small>Access is based on your assigned role</small>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon violet" aria-hidden="true">◷</span>
+        <span class="summary-label">Active sessions</span>
+        <strong>{{ sessions().length }}</strong>
+        <small>Login sessions on your account</small>
+      </article>
+    </section>
+
+    <section class="session-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">ACCOUNT SECURITY</span>
+          <h2>Recent sessions</h2>
+          <p>Review the sessions associated with your account.</p>
+        </div>
+        <button class="refresh-button" type="button" (click)="loadSessions()" [disabled]="isLoading()">
+          <span aria-hidden="true">↻</span> Refresh
+        </button>
+      </div>
+
+      @if (errorMessage()) {
+        <div class="error-message" role="alert">
+          <span>{{ errorMessage() }}</span>
+          <button type="button" (click)="loadSessions()">Try again</button>
+        </div>
+      } @else if (isLoading()) {
+        <div class="loading-state"><span class="spinner" aria-hidden="true"></span> Loading sessions…</div>
+      } @else if (sessions().length === 0) {
+        <div class="empty-state">No recent sessions were found.</div>
+      } @else {
+        <div class="session-list">
+          @for (session of sessions(); track session.id) {
+            <article class="session-row">
+              <span class="device-icon" aria-hidden="true">⌘</span>
+              <div class="session-info">
+                <strong>{{ session.isCurrent ? 'This device' : 'Signed-in device' }}</strong>
+                <span>
+                  Last active {{ session.lastActivityAt | date: 'medium' }}
+                  @if (session.ipAddress) {
+                    · {{ session.ipAddress }}
+                  }
+                </span>
+              </div>
+              <span class="session-status" [class.revoked]="session.revokedAt">
+                <i></i>{{ session.revokedAt ? 'Revoked' : 'Active' }}
+              </span>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    <footer class="dashboard-footer">
+      <span>Corrective Action Request Management</span>
+      <span>Keep improving, one action at a time.</span>
+    </footer>
+  </main>
+</div>
