@@ -6,7 +6,7 @@ export function getApiErrorMessage(error: unknown): string {
   }
 
   if (error.status === 0) {
-    return 'Cannot reach the API. Make sure CARManagement.Api is running on port 5009.';
+    return 'Cannot reach the API. Make sure CARManagement.Api is running at https://localhost:7249.';
   }
 
   const body = asRecord(error.error);

@@ -8,7 +8,7 @@ dashboard backed by `CARManagement.Api`.
 Start the API in one terminal from the repository root:
 
 ```powershell
-dotnet run --project src\CARManagement.Api --launch-profile http
+dotnet run --project src\CARManagement.Api --launch-profile https
 ```
 
 In another terminal:
@@ -21,8 +21,9 @@ npm start
 
 Open <http://localhost:4200>. The API URL is configured in
 `src/environments/environment.ts` and defaults to
-`http://localhost:5009/api/auth`. The backend must have its database migration
-applied and allow the Angular origin `http://localhost:4200`.
+`https://localhost:7249/api/auth`. The backend must have its database migration
+applied and allow the Angular development origins `http://localhost:4200` and
+`http://127.0.0.1:4200`.
 
 The client stores the current token session in tab-scoped `sessionStorage`,
 refreshes expired access tokens through the API, and revokes the active server

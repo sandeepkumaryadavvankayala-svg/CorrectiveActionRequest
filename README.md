@@ -18,7 +18,7 @@ Attachment Management, Audit Management and Dashboard.
 
 The Angular client in `frontend/` contains signup, login, and a protected
 dashboard connected to the authentication API. Start the API with
-`dotnet run --project src\CARManagement.Api --launch-profile http`, then start
+`dotnet run --project src\CARManagement.Api --launch-profile https`, then start
 the client with `cd frontend` and `npm start`. Open <http://localhost:4200>.
 See [frontend/README.md](frontend/README.md) for setup details.
 
