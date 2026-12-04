@@ -1,0 +1,48 @@
+@baseUrl = http://localhost:5009
+@accessToken = replace-with-access-token
+@refreshToken = replace-with-refresh-token
+@sessionId = replace-with-session-guid
+@userId = replace-with-user-guid
+
+### Register a user
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "Change-Me-Now-123!",
+  "displayName": "Example User"
+}
+
+### Sign in
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "Change-Me-Now-123!"
+}
+
+### Rotate refresh token
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### List current user's sessions
+GET {{baseUrl}}/api/auth/sessions
+Authorization: Bearer {{accessToken}}
+
+### Get a session
+GET {{baseUrl}}/api/auth/sessions/{{sessionId}}
+Authorization: Bearer {{accessToken}}
+
+### Revoke a session
+DELETE {{baseUrl}}/api/auth/sessions/{{sessionId}}
+Authorization: Bearer {{accessToken}}
+
+### Admin: revoke all sessions for a user
+DELETE {{baseUrl}}/api/auth/users/{{userId}}/sessions
+Authorization: Bearer {{accessToken}}
