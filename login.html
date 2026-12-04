@@ -14,6 +14,12 @@
           type="email"
           class="form-control"
           placeholder="Enter Email">
+          <div
+           class="error"
+           *ngIf="loginForm.get('email')?.touched &&
+            loginForm.get('email')?.errors?.['required']">
+             Email is required
+            </div>
       </div>
 
       <div class="mb-3">
