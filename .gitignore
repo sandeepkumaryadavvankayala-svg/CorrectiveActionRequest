@@ -1,4 +1,7 @@
 bin/
 obj/
+.vs/
+*.suo
+v18/
 
 .fake
