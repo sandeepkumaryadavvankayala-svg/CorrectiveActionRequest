@@ -1,3 +1,9 @@
 <Solution>
-  <Project Path="CARManagement.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/CARManagement.Api/CARManagement.Api.csproj" />
+    <Project Path="src/CARManagement.Application/CARManagement.Application.csproj" />
+    <Project Path="src/CARManagement.Domain/CARManagement.Domain.csproj" />
+    <Project Path="src/CARManagement.Infrastructure/CARManagement.Infrastructure.csproj" />
+    <Project Path="src/CARManagement.Notifications.Worker/CARManagement.Notifications.Worker.csproj" />
+  </Folder>
 </Solution>
