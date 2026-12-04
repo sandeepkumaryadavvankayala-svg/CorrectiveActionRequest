@@ -1,0 +1,46 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\rishi\\source\\repos\\CorrectiveActionRequest\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AE8593E2-0D79-E586-4F75-3CABD06C98FB}|src\\CARManagement.Application\\CARManagement.Application.csproj|c:\\users\\rishi\\source\\repos\\correctiveactionrequest\\src\\carmanagement.application\\modules\\cars\\icarrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE8593E2-0D79-E586-4F75-3CABD06C98FB}|src\\CARManagement.Application\\CARManagement.Application.csproj|solutionrelative:src\\carmanagement.application\\modules\\cars\\icarrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d455e273-1acb-491f-b5c9-760a99044cf9}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ICARRepository.cs",
+              "DocumentMoniker": "C:\\Users\\rishi\\source\\repos\\CorrectiveActionRequest\\src\\CARManagement.Application\\Modules\\CARs\\ICARRepository.cs",
+              "RelativeDocumentMoniker": "src\\CARManagement.Application\\Modules\\CARs\\ICARRepository.cs",
+              "ToolTip": "C:\\Users\\rishi\\source\\repos\\CorrectiveActionRequest\\src\\CARManagement.Application\\Modules\\CARs\\ICARRepository.cs",
+              "RelativeToolTip": "src\\CARManagement.Application\\Modules\\CARs\\ICARRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T08:49:19.46Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
